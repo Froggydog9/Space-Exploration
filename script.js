@@ -4,19 +4,13 @@ const rotationSpeed = 0.01;
 let earthRotation = 0;
 let isHovering = true;
 let isDragging = false;
-function checkRotation() {
-  if (isDragging && isHovering === true) {
-    console.log("planet rotating");
-  } else {
-    console.log("not rotating");
-  }
+function startDragging() {
+  isDragging = true;
+  console.log(isDragging);
 }
-
-function moveCamera(amount) {
-  cameraDistance += amount;
+function stopDragging() {
+  isDragging = false;
+  console.log(isDragging);
 }
-moveCamera(3);
-moveCamera(5);
-checkRotation();
-isDragging = true;
-checkRotation();
+document.addEventListener("mousedown", startDragging);
+document.addEventListener("mouseup", stopDragging);
